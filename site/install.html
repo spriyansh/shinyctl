@@ -78,34 +78,34 @@
 <table>
   <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>SHINYCTL_VERSION</code></td><td>The release to install, such as <code>v0.1.0</code>. By default, the latest.</td></tr>
+    <tr><td><code>SHINYCTL_VERSION</code></td><td>The release to install, such as <code>v0.2.0</code>. By default, the latest.</td></tr>
     <tr><td><code>SHINYCTL_INSTALL_DIR</code></td><td>Where the binary goes. By default, <code>~/.local/bin</code>.</td></tr>
     <tr><td><code>SHINYCTL_RELEASES</code></td><td>A mirror of the releases page to download from.</td></tr>
   </tbody>
 </table>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/spriyansh/shinyctl/main/install.sh | SHINYCTL_VERSION=v0.1.0 sh</code></pre>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/spriyansh/shinyctl/main/install.sh | SHINYCTL_VERSION=v0.2.0 sh</code></pre>
 
 <h3 id="path">If ~/.local/bin is not on your PATH</h3>
 <p>On Debian, Ubuntu and Raspberry Pi OS it is added when you next log in. On macOS, add it to your shell's profile and open a new terminal:</p>
 <pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</code></pre>
 
 <h2 id="by-hand">By hand</h2>
-<p>Download the archive for your system and <code>checksums.txt</code> from the <a href="https://github.com/spriyansh/shinyctl/releases">releases page</a>, check the download, unpack it, and put <code>shinyctl</code> on your <code>PATH</code>. For Linux on arm64 (a Raspberry Pi), version 0.1.0:</p>
-<pre><code>curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.1.0/shinyctl_0.1.0_linux_arm64.tar.gz
-curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.1.0/checksums.txt
+<p>Download the archive for your system and <code>checksums.txt</code> from the <a href="https://github.com/spriyansh/shinyctl/releases">releases page</a>, check the download, unpack it, and put <code>shinyctl</code> on your <code>PATH</code>. For Linux on arm64 (a Raspberry Pi), version 0.2.0:</p>
+<pre><code>curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.2.0/shinyctl_0.2.0_linux_arm64.tar.gz
+curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.2.0/checksums.txt
 sha256sum --ignore-missing -c checksums.txt     <span class="c"># macOS: shasum -a 256 --ignore-missing -c checksums.txt</span>
-tar -xzf shinyctl_0.1.0_linux_arm64.tar.gz
-mkdir -p ~/.local/bin &amp;&amp; cp shinyctl_0.1.0_linux_arm64/shinyctl ~/.local/bin/</code></pre>
+tar -xzf shinyctl_0.2.0_linux_arm64.tar.gz
+mkdir -p ~/.local/bin &amp;&amp; cp shinyctl_0.2.0_linux_arm64/shinyctl ~/.local/bin/</code></pre>
 <p>The other archives are <code>linux_amd64</code>, <code>darwin_arm64</code> (Apple silicon) and <code>darwin_amd64</code>. Each unpacks into a folder of its own with <code>shinyctl</code>, the README, the licence and notices, and the example apps in <code>examples/hello</code>, <code>examples/memory</code> and <code>examples/workers</code>.</p>
 <p>A file downloaded with a browser on macOS is quarantined. <code>curl</code> doesn't do that, and <code>xattr -d com.apple.quarantine shinyctl</code> lifts it.</p>
 
 <h2 id="go">With Go</h2>
-<pre><code>go install github.com/spriyansh/shinyctl@v0.1.0</code></pre>
+<pre><code>go install github.com/spriyansh/shinyctl@v0.2.0</code></pre>
 <p>Or, from a clone of the repository, <code>make install</code>.</p>
 
 <h2 id="check">Check it</h2>
 <pre><code>shinyctl version</code></pre>
-<p>It prints <code>v0.1.0</code> for a release (and for <code>go install ...@v0.1.0</code>), and <code>dev (abc1234)</code> for a build from a checkout.</p>
+<p>It prints <code>v0.2.0</code> for a release (and for <code>go install ...@v0.2.0</code>), and <code>dev (abc1234)</code> for a build from a checkout.</p>
 
 <h2 id="first-app">Your first app</h2>
 <p>Write a manifest next to your app, set its <code>entrypoint-file</code> and <code>port</code>, and apply it. The first <code>apply</code> starts <code>shinyctl-api</code> in the background.</p>
@@ -141,7 +141,7 @@ Memory: 195M in 2 copies (1 warm), plus 37M for the load balancer.</code></pre>
 </div>
 
 <footer class="foot">
-  <span>shinyctl v0.1.0 · MIT licence</span>
+  <span>shinyctl v0.2.0 · MIT licence</span>
   <a href="https://github.com/spriyansh/shinyctl">github.com/spriyansh/shinyctl</a>
 </footer>
 </div>

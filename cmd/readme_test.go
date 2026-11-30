@@ -85,7 +85,7 @@ func TestREADMEStopPattern(t *testing.T) {
 
 // TestREADMEArchiveNameMatchesTheRelease: the archive the README tells a
 // reader to download, and the folder it unpacks into, are what
-// .goreleaser.yaml makes for version 0.1.0 on linux/arm64.
+// .goreleaser.yaml makes for the release the README downloads, on linux/arm64.
 func TestREADMEArchiveNameMatchesTheRelease(t *testing.T) {
 	readme, err := os.ReadFile("../README.md")
 	if err != nil {
@@ -95,11 +95,16 @@ func TestREADMEArchiveNameMatchesTheRelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	r := regexp.MustCompile(`releases/download/v(\d+\.\d+\.\d+)/`).FindSubmatch(readme)
+	if r == nil {
+		t.Fatal("README.md names no release to download")
+	}
+	release := string(r[1])
 	m := regexp.MustCompile(`(?m)^\s*name_template: "(shinyctl_[^"]*)"`).FindSubmatch(conf)
 	if m == nil {
 		t.Fatal(".goreleaser.yaml has no archive name_template")
 	}
-	name := strings.NewReplacer("{{ .Version }}", "0.1.0", "{{ .Os }}", "linux", "{{ .Arch }}", "arm64").Replace(string(m[1]))
+	name := strings.NewReplacer("{{ .Version }}", release, "{{ .Os }}", "linux", "{{ .Arch }}", "arm64").Replace(string(m[1]))
 	if strings.Contains(name, "{{") {
 		t.Fatalf("the name template %q has a part this test doesn't fill in", m[1])
 	}
@@ -110,7 +115,7 @@ func TestREADMEArchiveNameMatchesTheRelease(t *testing.T) {
 		name + ".tar.gz",
 		"tar -xzf " + name + ".tar.gz",
 		"cp " + name + "/shinyctl ~/.local/bin/",
-		"releases/download/v0.1.0/" + name + ".tar.gz",
+		"releases/download/v" + release + "/" + name + ".tar.gz",
 	} {
 		if !strings.Contains(string(readme), want) {
 			t.Errorf("README.md does not contain %q", want)
