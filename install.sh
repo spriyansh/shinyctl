@@ -7,12 +7,12 @@
 # checks it against the release's checksums.txt, and copies the shinyctl
 # binary into ~/.local/bin. Three settings, all optional:
 #
-#   SHINYCTL_VERSION      the release to install, such as v0.1.0 (default: the latest)
+#   SHINYCTL_VERSION      the release to install, such as v0.2.0 (default: the latest)
 #   SHINYCTL_INSTALL_DIR  where the binary goes (default: ~/.local/bin)
 #   SHINYCTL_RELEASES     the releases page to download from, for a mirror
 #                         (default: https://github.com/spriyansh/shinyctl/releases)
 #
-#   curl -fsSL .../install.sh | SHINYCTL_VERSION=v0.1.0 sh
+#   curl -fsSL .../install.sh | SHINYCTL_VERSION=v0.2.0 sh
 #
 # Everything is in functions and runs from the last line, so a download cut
 # off half way runs nothing.

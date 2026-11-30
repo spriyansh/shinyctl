@@ -39,16 +39,16 @@
   const term = document.getElementById("term");
   if (!term) return;
 
-  // Real output of shinyctl v0.1.0 running examples/hello. A line that starts
+  // Real output of shinyctl v0.2.0 running examples/hello. A line that starts
   // with "§" is drawn highlighted: it is what changed.
   const scenes = [
     {
       caption: "One binary, checked against the release's checksums, copied into ~/.local/bin. Nothing needs root.",
       steps: [
         ["cmd", "curl -fsSL https://raw.githubusercontent.com/spriyansh/shinyctl/main/install.sh | sh"],
-        ["out", ["Downloading shinyctl v0.1.0 for darwin/arm64", "Installed shinyctl v0.1.0 to /Users/you/.local/bin/shinyctl", ""]],
+        ["out", ["Downloading shinyctl v0.2.0 for darwin/arm64", "Installed shinyctl v0.2.0 to /Users/you/.local/bin/shinyctl", ""]],
         ["cmd", "shinyctl version"],
-        ["out", ["v0.1.0"]],
+        ["out", ["v0.2.0"]],
       ],
     },
     {
@@ -58,21 +58,11 @@
         ["out", ["Starting app \"hello\" on port 8765 (1 copy and 1 warm spare)", ""]],
         ["cmd", "shinyctl status"],
         ["out", [
-          "NAME   COPY  ROLE  PORT  PID    STATUS  READY     MEM  SESSIONS  CRASHES  STARTED",
-          "hello  1     -     8765  77713  alive   starting  96M  0         -        2026-10-29T22:05:11+01:00",
-          "hello  2     -     8765  77714  alive   starting  96M  0         -        2026-10-29T22:05:11+01:00",
-          "",
-          "Memory: 192M in 2 R processes, plus 37M for the load balancer.",
-          "",
-        ]],
-        ["gap", "a few seconds later"],
-        ["cmd", "shinyctl status"],
-        ["out", [
           "NAME   COPY  ROLE    PORT  PID    STATUS  READY  MEM  SESSIONS  CRASHES  STARTED",
-          "§hello  1     active  8765  77713  alive   ready  97M  0         -        2026-10-29T22:05:11+01:00",
-          "§hello  2     warm    8765  77714  alive   ready  97M  0         -        2026-10-29T22:05:11+01:00",
+          "§hello  1     active  8765  11653  alive   ready  92M  0         -        2026-11-30T19:30:13+01:00",
+          "§hello  2     warm    8765  11656  alive   ready  91M  0         -        2026-11-30T19:30:13+01:00",
           "",
-          "Memory: 195M in 2 R processes (1 warm), plus 37M for the load balancer.",
+          "Memory: 183M in 2 copies (1 warm), plus 11M for the load balancer.",
           "",
         ]],
         ["cmd", "curl -sI http://127.0.0.1:8765 | head -1"],
@@ -82,26 +72,26 @@
     {
       caption: "The active copy is killed. The spare answers the very next request, and the dead copy comes back as the new spare.",
       steps: [
-        ["cmd", "kill -9 77713"],
+        ["cmd", "kill -9 11653"],
         ["cmd", "curl -sI http://127.0.0.1:8765 | head -1"],
         ["out", ["§HTTP/1.1 200 OK", ""]],
         ["cmd", "shinyctl status"],
         ["out", [
-          "NAME   COPY  ROLE    PORT  PID    STATUS         READY  MEM   SESSIONS  CRASHES  STARTED",
-          "§hello  1     -       8765  77713  crash-looping  -      -     -         1        2026-10-29T22:05:11+01:00",
-          "§hello  2     active  8765  77714  alive          ready  109M  0         -        2026-10-29T22:05:11+01:00",
+          "NAME   COPY  ROLE    PORT  PID    STATUS         READY  MEM  SESSIONS  CRASHES  STARTED",
+          "§hello  1     -       8765  11653  crash-looping  -      -    -         1        2026-11-30T19:30:13+01:00",
+          "§hello  2     active  8765  11656  alive          ready  96M  0         -        2026-11-30T19:30:13+01:00",
           "",
-          "Memory: 109M in 1 R process, plus 38M for the load balancer.",
+          "Memory: 96M in 1 copy, plus 11M for the load balancer.",
           "",
         ]],
         ["gap", "a few seconds later"],
         ["cmd", "shinyctl status"],
         ["out", [
-          "NAME   COPY  ROLE    PORT  PID    STATUS  READY  MEM   SESSIONS  CRASHES  STARTED",
-          "§hello  1     warm    8765  77839  alive   ready  97M   0         1        2026-10-29T22:05:16+01:00",
-          "hello  2     active  8765  77714  alive   ready  109M  0         -        2026-10-29T22:05:11+01:00",
+          "NAME   COPY  ROLE    PORT  PID    STATUS  READY  MEM  SESSIONS  CRASHES  STARTED",
+          "§hello  1     warm    8765  11866  alive   ready  95M  0         1        2026-11-30T19:30:23+01:00",
+          "hello  2     active  8765  11656  alive   ready  96M  0         -        2026-11-30T19:30:13+01:00",
           "",
-          "Memory: 206M in 2 R processes (1 warm), plus 38M for the load balancer.",
+          "Memory: 191M in 2 copies (1 warm), plus 11M for the load balancer.",
         ]],
       ],
     },
@@ -112,14 +102,12 @@
         ["out", ["Restarting app \"hello\": starting copy 3; copies 1 and 2 keep serving until the new one is ready, then drain for up to 15m", ""]],
         ["cmd", "shinyctl status"],
         ["out", [
-          "NAME   COPY  ROLE      PORT  PID    STATUS  READY     MEM   SESSIONS  CRASHES  STARTED",
-          "§hello  2     draining  8765  77714  alive   ready     109M  0         -        2026-10-29T22:05:11+01:00",
-          "§hello  3     active    8765  77886  alive   ready     97M   0         -        2026-10-29T22:05:28+01:00",
-          "hello  4     -         8765  77905  alive   starting  98M   0         -        2026-10-29T22:05:29+01:00",
+          "NAME   COPY  ROLE      PORT  PID    STATUS  READY  MEM  SESSIONS  CRASHES  STARTED",
+          "§hello  2     draining  8765  11656  alive   ready  96M  0         -        2026-11-30T19:30:13+01:00",
+          "§hello  3     active    8765  12079  alive   ready  92M  0         -        2026-11-30T19:30:27+01:00",
+          "§hello  4     warm      8765  12143  alive   ready  93M  0         -        2026-11-30T19:30:27+01:00",
           "",
-          "Memory: 304M in 3 R processes (1 draining), plus 38M for the load balancer.",
-          "",
-          "hello: copy 4, the new spare, is starting; until it is ready the app has no spare.",
+          "Memory: 281M in 3 copies (1 warm, 1 draining), plus 11M for the load balancer.",
           "",
           "hello: copy 2 is draining with no sessions; it stops within seconds.",
           "",
@@ -127,11 +115,11 @@
         ["gap", "a few seconds later"],
         ["cmd", "shinyctl status"],
         ["out", [
-          "NAME   COPY  ROLE    PORT  PID    STATUS  READY  MEM   SESSIONS  CRASHES  STARTED",
-          "hello  3     active  8765  77886  alive   ready  100M  0         -        2026-10-29T22:05:28+01:00",
-          "§hello  4     warm    8765  77905  alive   ready  101M  0         -        2026-10-29T22:05:29+01:00",
+          "NAME   COPY  ROLE    PORT  PID    STATUS  READY  MEM  SESSIONS  CRASHES  STARTED",
+          "hello  3     active  8765  12079  alive   ready  93M  0         -        2026-11-30T19:30:27+01:00",
+          "§hello  4     warm    8765  12143  alive   ready  93M  0         -        2026-11-30T19:30:27+01:00",
           "",
-          "Memory: 201M in 2 R processes (1 warm), plus 39M for the load balancer.",
+          "Memory: 186M in 2 copies (1 warm), plus 11M for the load balancer.",
         ]],
       ],
     },

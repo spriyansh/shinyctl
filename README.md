@@ -41,9 +41,9 @@ curl -fsSL https://raw.githubusercontent.com/spriyansh/shinyctl/main/install.sh 
 [install.sh](install.sh) picks the build for your system (Linux or macOS, amd64
 or arm64), checks it against the release's `checksums.txt`, and copies the one
 `shinyctl` binary into `~/.local/bin`. It needs no root, and says if that
-folder is not on your `PATH` yet. `SHINYCTL_VERSION=v0.1.0` installs a given
+folder is not on your `PATH` yet. `SHINYCTL_VERSION=v0.2.0` installs a given
 release and `SHINYCTL_INSTALL_DIR` another folder, for example
-`curl -fsSL .../install.sh | SHINYCTL_VERSION=v0.1.0 sh`. Run it again to
+`curl -fsSL .../install.sh | SHINYCTL_VERSION=v0.2.0 sh`. Run it again to
 upgrade.
 
 ### By hand
@@ -51,14 +51,14 @@ upgrade.
 Download the archive for your system and `checksums.txt` from the
 [releases page](https://github.com/spriyansh/shinyctl/releases), check the
 download, unpack it and put `shinyctl` on your `PATH`. For Linux on arm64
-(a Raspberry Pi), version 0.1.0:
+(a Raspberry Pi), version 0.2.0:
 
 ```sh
-curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.1.0/shinyctl_0.1.0_linux_arm64.tar.gz
-curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.1.0/checksums.txt
+curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.2.0/shinyctl_0.2.0_linux_arm64.tar.gz
+curl -LO https://github.com/spriyansh/shinyctl/releases/download/v0.2.0/checksums.txt
 sha256sum --ignore-missing -c checksums.txt        # macOS: shasum -a 256 --ignore-missing -c checksums.txt
-tar -xzf shinyctl_0.1.0_linux_arm64.tar.gz
-mkdir -p ~/.local/bin && cp shinyctl_0.1.0_linux_arm64/shinyctl ~/.local/bin/
+tar -xzf shinyctl_0.2.0_linux_arm64.tar.gz
+mkdir -p ~/.local/bin && cp shinyctl_0.2.0_linux_arm64/shinyctl ~/.local/bin/
 ```
 
 The other archives are `linux_amd64`, `darwin_arm64` (Apple silicon) and
@@ -74,8 +74,8 @@ README, the license and notices, and the examples in `examples/hello`,
 - With Go 1.26.10 or newer: `go install github.com/spriyansh/shinyctl@latest`.
 - From a clone of this repo: `make install`.
 
-Check it with `shinyctl version`. It prints `v0.1.0` for a release (and for
-`go install ...@v0.1.0`), and `dev (abc1234)` for a build from a checkout.
+Check it with `shinyctl version`. It prints `v0.2.0` for a release (and for
+`go install ...@v0.2.0`), and `dev (abc1234)` for a build from a checkout.
 
 ## Quick start
 
@@ -345,7 +345,7 @@ max-memory: 2G                  # a copy that holds more is killed and restarted
 | `shutdown` | Stops every app, the load balancer and `shinyctl-api`, after asking when apps are running (`--yes` skips the question). On Linux it stops the systemd service first. The apps stay registered and come back with the next `serve -d`, any `apply`, or at boot. Starts `shinyctl-api` only when it is not running but left something behind. |
 | `startup` | Prints a systemd user unit that starts `shinyctl-api` at boot (Linux), and on stderr how to install it. |
 | `serve` | Runs `shinyctl-api` in the foreground. `-d` runs it in the background. The apps keep running when it ends, Ctrl-C included. |
-| `version` | Prints the version: `v0.1.0` for a release or `go install ...@v0.1.0`, `dev (abc1234)` for a build from a checkout (`, modified` when it has uncommitted changes). |
+| `version` | Prints the version: `v0.2.0` for a release or `go install ...@v0.2.0`, `dev (abc1234)` for a build from a checkout (`, modified` when it has uncommitted changes). |
 
 `apply` replaces the copies of a running app, as `restart` does, when a
 manifest field that shapes its process changed: `app-group`, `app-name`,
