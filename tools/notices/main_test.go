@@ -137,14 +137,12 @@ func TestNotices_HasWhatItMust(t *testing.T) {
 	for _, want := range []string{
 		"\nhowett.net/plist v",                   // linked on darwin only
 		"\ngithub.com/prometheus/procfs v",       // linked on linux only
-		"\ngithub.com/go-jose/go-jose/v3 json\n", // vendored, with its own license
-		"\ngithub.com/go-jose/go-jose/v4 json\n",
+		"\ngithub.com/go-jose/go-jose/v4 json\n", // vendored, with its own license
 		"\ngithub.com/dgraph-io/ristretto z\n",
 		"\ngithub.com/klauspost/compress internal/snapref\n",
 		"\ngithub.com/klauspost/compress zstd/internal/xxhash\n",
 		"\ngithub.com/smallstep/cli-utils pkg/blackfriday\n",
 		"\ngithub.com/smallstep/pkcs7 internal/cryptobyte\n",
-		"\ngo.step.sm/crypto internal/bcrypt_pbkdf\n",
 		"\ngo.step.sm/crypto internal/utils/utfbom\n",
 		"\ngoogle.golang.org/api internal/third_party/uritemplates\n",
 	} {
